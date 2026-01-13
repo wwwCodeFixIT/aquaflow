@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFlow - Profesjonalne Usługi Hydrauliczne</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(180deg, #0ea5e9, #0369a1);
+            border-radius: 5px;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0ea5e9, #0369a1);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-content {
+            text-align: center;
+            color: white;
+        }
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        /* Gradient Animation */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0ea5e9, #0284c7, #0369a1, #0c4a6e, #075985);
+            background-size: 400% 400%;
+            animation: gradient 20s ease infinite;
+        }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Water Drop Animation - Enhanced */
+        .water-drop {
+            position: absolute;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: drop 4s infinite ease-in;
+            pointer-events: none;
+        }
+        .water-drop::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            animation: ripple 4s infinite ease-out;
+        }
+
+        @keyframes drop {
+            0% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) scale(1); opacity: 0; }
+        }
+
+        @keyframes ripple {
+            0%, 50% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        /* Floating Animation - Enhanced */
+        .float {
+            animation: floating 4s ease-in-out infinite;
+        }
+        .float-delayed {
+            animation: floating 4s ease-in-out infinite 1s;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(2deg); }
+            75% { transform: translateY(-15px) rotate(-2deg); }
+        }
+
+        /* Pulse Ring - Enhanced */
+        .pulse-ring {
+            animation: pulse-ring 2.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.8; }
+            50% { opacity: 0.4; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scale-in.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Service Card - Enhanced */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(14,165,233,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+        .service-card:hover::before {
+            animation: shine 0.8s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.25);
+        }
+
+        @keyframes shine {
+            0% { left: -200%; }
+            100% { left: 200%; }
+        }
+
+        .icon-rotate {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover .icon-rotate {
+            transform: rotateY(360deg) scale(1.1);
+        }
+
+        /* Button Effects */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px rgba(14, 165, 233, 0.5);
+        }
+
+        .btn-outline {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: white;
+            transition: height 0.3s ease;
+            z-index: -1;
+        }
+        .btn-outline:hover::before {
+            height: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .mobile-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* FAQ Accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .faq-answer.open {
+            max-height: 300px;
+        }
+
+        /* Testimonial Slider */
+        .testimonial-slider {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Navbar */
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Wave Animation */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat;
+            background-size: cover;
+        }
+
+        /* Typing Effect */
+        .typing-text::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: rgba(255,255,255,0.8);
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Spinner */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Portfolio / Gallery - Enhanced */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.15);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 100%);
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-content {
+            transform: translateY(30px);
+            transition: transform 0.4s ease 0.1s;
+        }
+        .portfolio-item:hover .portfolio-content {
+            transform: translateY(0);
+        }
+        .portfolio-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .portfolio-item:hover .portfolio-icon {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            padding: 2rem;
+        }
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-content {
+            max-width: 1000px;
+            width: 100%;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+        .lightbox.open .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-image {
+            width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        /* Process Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            top: 3rem;
+            bottom: -2rem;
+            width: 2px;
+            background: linear-gradient(180deg, #0ea5e9, #e2e8f0);
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+        }
+
+        /* Pricing Cards */
+        .pricing-card {
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        .pricing-card.featured {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        /* Stats Counter */
+        .stat-item {
+            position: relative;
+        }
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60%;
+            background: linear-gradient(180deg, transparent, #e2e8f0, transparent);
+        }
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        /* Skill Bars */
+        .skill-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #0284c7);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Team Cards */
+        .team-card {
+            transition: all 0.4s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        .team-card:hover .team-image {
+            transform: scale(1.1);
+        }
+        .team-image {
+            transition: transform 0.5s ease;
+        }
+        .team-social {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        .team-card:hover .team-social {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Parallax Text */
+        .parallax-text {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(14, 165, 233, 0.2);
+            position: absolute;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* Glow Effect */
+        .glow {
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.4);
+        }
+        .glow-text {
+            text-shadow: 0 0 40px rgba(14, 165, 233, 0.5);
+        }
+
+        /* Cursor follower */
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(14, 165, 233, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+            mix-blend-mode: difference;
+        }
+
+        /* Magnetic buttons */
+        .magnetic-btn {
+            transition: transform 0.3s ease;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            animation: pulse-bg 2s ease infinite;
+        }
+        @keyframes pulse-bg {
+            0%, 100% { background-color: #dc2626; }
+            50% { background-color: #ef4444; }
+        }
+
+        /* Partners logos */
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Before/After Slider */
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .before-after-slider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: white;
+            cursor: ew-resize;
+            z-index: 10;
+        }
+        .before-after-slider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .before-after-slider::after {
+            content: '⟨ ⟩';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            color: #0ea5e9;
+            font-weight: bold;
+        }
+
+        /* Contact floating button */
+        .contact-float {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 100;
+        }
+        .contact-float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .contact-float-btn:hover {
+            transform: scale(1.1);
+        }
+        .contact-options {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        .contact-float:hover .contact-options {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-spinner"></div>
+            <p class="text-xl font-semibold">AquaFlow</p>
+            <p class="text-sm opacity-70">Ładowanie...</p>
+        </div>
+    </div>
+
+    <!-- Emergency Banner -->
+    <div class="emergency-banner text-white py-2 text-center text-sm font-medium fixed top-0 left-0 right-0 z-[60]">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-center gap-3">
+            <i class="fas fa-exclamation-triangle animate-pulse"></i>
+            <span>Awaria? Zadzwoń teraz: <a href="tel:+48123456789" class="font-bold underline">+48 123 456 789</a> - Dojazd w 60 min!</span>
+            <i class="fas fa-exclamation-triangle animate-pulse"></i>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-8 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sky-400 to-sky-600 rounded-xl flex items-center justify-center glow group-hover:scale-110 transition-transform">
+                        <i class="fas fa-droplet text-white text-2xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-white transition-colors" id="logo-text">AquaFlow</span>
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-white/90 hover:text-white transition font-medium relative group">
+                        Start
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#services" class="nav-link text-white/90 hover:text-white transition font-medium relative group">
+                        Usługi
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#portfolio" class="nav-link text-white/90 hover:text-white transition font-medium relative group">
+                        Realizacje
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="nav-link text-white/90 hover:text-white transition font-medium relative group">
+                        O nas
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#testimonials" class="nav-link text-white/90 hover:text-white transition font-medium relative group">
+                        Opinie
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#pricing" class="nav-link text-white/90 hover:text-white transition font-medium relative group">
+                        Cennik
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="bg-white text-sky-600 px-6 py-3 rounded-full font-semibold hover:bg-sky-50 hover:scale-105 transition-all shadow-lg magnetic-btn">
+                        <i class="fas fa-phone mr-2"></i>Kontakt
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl p-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-overlay" class="mobile-overlay fixed inset-0 bg-black/50 z-50"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white z-50 shadow-2xl">
+        <div class="p-6 h-full flex flex-col">
+            <button id="close-menu" class="absolute top-6 right-6 text-2xl text-slate-600 hover:text-sky-500 transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="mt-16 space-y-4 flex-1">
+                <a href="#home" class="block text-lg font-medium text-slate-700 hover:text-sky-500 transition py-2 border-b border-slate-100">Start</a>
+                <a href="#services" class="block text-lg font-medium text-slate-700 hover:text-sky-500 transition py-2 border-b border-slate-100">Usługi</a>
+                <a href="#portfolio" class="block text-lg font-medium text-slate-700 hover:text-sky-500 transition py-2 border-b border-slate-100">Realizacje</a>
+                <a href="#about" class="block text-lg font-medium text-slate-700 hover:text-sky-500 transition py-2 border-b border-slate-100">O nas</a>
+                <a href="#testimonials" class="block text-lg font-medium text-slate-700 hover:text-sky-500 transition py-2 border-b border-slate-100">Opinie</a>
+                <a href="#pricing" class="block text-lg font-medium text-slate-700 hover:text-sky-500 transition py-2 border-b border-slate-100">Cennik</a>
+                <a href="#faq" class="block text-lg font-medium text-slate-700 hover:text-sky-500 transition py-2 border-b border-slate-100">FAQ</a>
+                <a href="#contact" class="block bg-gradient-to-r from-sky-500 to-sky-600 text-white text-center py-4 rounded-xl font-semibold mt-4">
+                    <i class="fas fa-phone mr-2"></i>Kontakt
+                </a>
+            </div>
+            <div class="pt-6 border-t">
+                <p class="text-slate-500 text-sm mb-2">Całodobowa pomoc:</p>
+                <a href="tel:+48123456789" class="text-2xl font-bold text-sky-500">+48 123 456 789</a>
+                <div class="flex space-x-4 mt-4">
+                    <a href="#" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-sky-500 hover:text-white transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-sky-500 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-sky-500 hover:text-white transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen gradient-bg flex items-center overflow-hidden pt-20">
+        <!-- Water Drops Animation -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="water-drop" style="left: 5%; width: 15px; height: 15px; animation-delay: 0s;"></div>
+            <div class="water-drop" style="left: 15%; width: 20px; height: 20px; animation-delay: 0.8s;"></div>
+            <div class="water-drop" style="left: 25%; width: 12px; height: 12px; animation-delay: 1.6s;"></div>
+            <div class="water-drop" style="left: 40%; width: 18px; height: 18px; animation-delay: 2.4s;"></div>
+            <div class="water-drop" style="left: 55%; width: 25px; height: 25px; animation-delay: 0.4s;"></div>
+            <div class="water-drop" style="left: 70%; width: 14px; height: 14px; animation-delay: 1.2s;"></div>
+            <div class="water-drop" style="left: 85%; width: 22px; height: 22px; animation-delay: 2s;"></div>
+            <div class="water-drop" style="left: 95%; width: 16px; height: 16px; animation-delay: 2.8s;"></div>
+        </div>
+
+        <!-- Parallax Text -->
+        <div class="parallax-text top-1/4 left-0" style="opacity: 0.03;">AQUAFLOW</div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <div class="inline-flex items-center bg-white/15 backdrop-blur-md px-5 py-2.5 rounded-full mb-8 border border-white/20">
+                        <span class="w-2.5 h-2.5 bg-green-400 rounded-full mr-3 animate-pulse"></span>
+                        <span class="text-sm font-medium">Dostępni 24/7 - Całodobowa pomoc</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-black leading-tight mb-6">
+                        Profesjonalne<br>usługi
+                        <span class="block text-sky-200 typing-text" id="typed-text">hydrauliczne</span>
+                    </h1>
+                    <p class="text-xl text-white/80 mb-10 max-w-lg leading-relaxed">
+                        Szybko, profesjonalnie i bez stresu. Rozwiązujemy każdy problem hydrauliczny z gwarancją najwyższej jakości.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="btn-primary text-white px-8 py-4 rounded-full font-bold text-lg text-center inline-flex items-center justify-center">
+                            <i class="fas fa-calendar-check mr-2"></i>Umów wizytę
+                        </a>
+                        <a href="tel:+48123456789" class="btn-outline border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:text-sky-600 text-center relative z-10 inline-flex items-center justify-center">
+                            <i class="fas fa-phone-volume mr-2"></i>Zadzwoń teraz
+                        </a>
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-14 h-14 bg-white/15 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-shield-halved text-2xl"></i>
+                            </div>
+                            <p class="text-sm font-medium">Gwarancja</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-14 h-14 bg-white/15 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-bolt text-2xl"></i>
+                            </div>
+                            <p class="text-sm font-medium">Szybko</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-14 h-14 bg-white/15 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-medal text-2xl"></i>
+                            </div>
+                            <p class="text-sm font-medium">15 lat</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-14 h-14 bg-white/15 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-star text-2xl"></i>
+                            </div>
+                            <p class="text-sm font-medium">5000+ klientów</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="relative hidden lg:block">
+                    <div class="relative float">
+                        <div class="w-[420px] h-[420px] bg-white/10 backdrop-blur-sm rounded-full absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                        <div class="w-[350px] h-[350px] bg-white/15 backdrop-blur-sm rounded-full absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pulse-ring"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="w-40 h-40 bg-white/20 backdrop-blur-lg rounded-3xl flex items-center justify-center mx-auto mb-8 glow">
+                                <i class="fas fa-faucet-drip text-white text-6xl"></i>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 shadow-2xl max-w-xs mx-auto transform hover:scale-105 transition-transform">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-slate-600 font-medium">Ocena klientów</span>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="text-4xl font-black text-slate-800">4.9<span class="text-lg font-normal text-slate-500">/5.0</span></p>
+                                <p class="text-slate-500 text-sm mt-1">na podstawie 500+ opinii</p>
+                                <div class="mt-4 pt-4 border-t flex items-center justify-center gap-2 text-green-600">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span class="text-sm font-medium">Zweryfikowane opinie</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Elements -->
+                    <div class="absolute top-10 right-10 bg-white rounded-xl p-4 shadow-xl float-delayed">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500">Czas reakcji</p>
+                                <p class="font-bold text-slate-800">Do 60 min</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute bottom-20 left-0 bg-white rounded-xl p-4 shadow-xl float">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-sky-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-wrench text-sky-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500">Zrealizowanych</p>
+                                <p class="font-bold text-slate-800">12 000+ zleceń</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-white relative -mt-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="stat-item text-center reveal px-4">
+                    <div class="text-5xl lg:text-6xl font-black bg-gradient-to-r from-sky-500 to-sky-600 bg-clip-text text-transparent counter" data-target="15">0</div>
+                    <p class="text-slate-600 mt-2 font-medium">Lat doświadczenia</p>
+                </div>
+                <div class="stat-item text-center reveal px-4" style="transition-delay: 0.1s;">
+                    <div class="text-5xl lg:text-6xl font-black bg-gradient-to-r from-sky-500 to-sky-600 bg-clip-text text-transparent counter" data-target="5000">0</div>
+                    <p class="text-slate-600 mt-2 font-medium">Zadowolonych klientów</p>
+                </div>
+                <div class="stat-item text-center reveal px-4" style="transition-delay: 0.2s;">
+                    <div class="text-5xl lg:text-6xl font-black bg-gradient-to-r from-sky-500 to-sky-600 bg-clip-text text-transparent counter" data-target="12000">0</div>
+                    <p class="text-slate-600 mt-2 font-medium">Zrealizowanych zleceń</p>
+                </div>
+                <div class="stat-item text-center reveal px-4" style="transition-delay: 0.3s;">
+                    <div class="text-5xl lg:text-6xl font-black bg-gradient-to-r from-sky-500 to-sky-600 bg-clip-text text-transparent">24<span class="text-3xl">/7</span></div>
+                    <p class="text-slate-600 mt-2 font-medium">Godziny dyżuru</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-50 relative overflow-hidden">
+        <div class="parallax-text -top-20 right-0" style="opacity: 0.02;">USŁUGI</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-tools"></i> NASZE USŁUGI
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-4">Kompleksowe usługi hydrauliczne</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">Oferujemy pełen zakres usług hydraulicznych dla klientów indywidualnych i biznesowych</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div class="service-card bg-white rounded-3xl p-8 shadow-xl reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-sky-100 to-sky-200 rounded-2xl flex items-center justify-center mb-6 icon-rotate">
+                        <i class="fas fa-wrench text-sky-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Naprawa instalacji</h3>
+                    <p class="text-slate-600 mb-5">Profesjonalna naprawa wszystkich typów instalacji wodnych i kanalizacyjnych.</p>
+                    <ul class="space-y-3 text-slate-600 mb-6">
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Usuwanie awarii</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Wymiana rur</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Naprawa wycieków</li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center text-sky-500 font-semibold hover:text-sky-600 transition group">
+                        Dowiedz się więcej <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="service-card bg-white rounded-3xl p-8 shadow-xl reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center mb-6 icon-rotate">
+                        <i class="fas fa-shower text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Montaż armatury</h3>
+                    <p class="text-slate-600 mb-5">Instalacja i wymiana urządzeń sanitarnych najwyższej jakości.</p>
+                    <ul class="space-y-3 text-slate-600 mb-6">
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Montaż WC i umywalek</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Kabiny prysznicowe</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Wymiana baterii</li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center text-sky-500 font-semibold hover:text-sky-600 transition group">
+                        Dowiedz się więcej <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="service-card bg-white rounded-3xl p-8 shadow-xl reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl flex items-center justify-center mb-6 icon-rotate">
+                        <i class="fas fa-fire-flame-curved text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Ogrzewanie</h3>
+                    <p class="text-slate-600 mb-5">Montaż i serwis systemów grzewczych oraz podłogówki.</p>
+                    <ul class="space-y-3 text-slate-600 mb-6">
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Instalacja kotłów</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Ogrzewanie podłogowe</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Montaż grzejników</li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center text-sky-500 font-semibold hover:text-sky-600 transition group">
+                        Dowiedz się więcej <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="service-card bg-white rounded-3xl p-8 shadow-xl reveal" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mb-6 icon-rotate">
+                        <i class="fas fa-video text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Inspekcja kamerą</h3>
+                    <p class="text-slate-600 mb-5">Profesjonalna diagnostyka instalacji za pomocą kamery.</p>
+                    <ul class="space-y-3 text-slate-600 mb-6">
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Lokalizacja usterek</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Ocena stanu rur</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Raport z inspekcji</li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center text-sky-500 font-semibold hover:text-sky-600 transition group">
+                        Dowiedz się więcej <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="service-card bg-white rounded-3xl p-8 shadow-xl reveal" style="transition-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-2xl flex items-center justify-center mb-6 icon-rotate">
+                        <i class="fas fa-house-chimney text-emerald-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Instalacje domowe</h3>
+                    <p class="text-slate-600 mb-5">Kompleksowe wykonanie instalacji wod-kan w nowych budynkach.</p>
+                    <ul class="space-y-3 text-slate-600 mb-6">
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Projekty instalacji</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Nowe instalacje</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-green-500 text-xs"></i></span>Modernizacja</li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center text-sky-500 font-semibold hover:text-sky-600 transition group">
+                        Dowiedz się więcej <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="service-card bg-gradient-to-br from-red-500 to-red-600 rounded-3xl p-8 shadow-xl reveal text-white" style="transition-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center mb-6 icon-rotate">
+                        <i class="fas fa-triangle-exclamation text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Awarie 24/7</h3>
+                    <p class="text-white/80 mb-5">Całodobowa pomoc w nagłych wypadkach i awariach.</p>
+                    <ul class="space-y-3 text-white/90 mb-6">
+                        <li class="flex items-center"><span class="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-white text-xs"></i></span>Reakcja do 60 min</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-white text-xs"></i></span>Weekendy i święta</li>
+                        <li class="flex items-center"><span class="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center mr-3"><i class="fas fa-check text-white text-xs"></i></span>Bez dodatkowych opłat</li>
+                    </ul>
+                    <a href="tel:+48123456789" class="inline-flex items-center bg-white text-red-600 px-6 py-3 rounded-full font-bold hover:bg-red-50 transition group">
+                        <i class="fas fa-phone mr-2 animate-pulse"></i>Zadzwoń teraz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section - ENHANCED -->
+    <section id="portfolio" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-images"></i> PORTFOLIO
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-4">Nasze realizacje</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">Zobacz przykłady naszych prac i przekonaj się o jakości wykonania</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="filter-btn active bg-gradient-to-r from-sky-500 to-sky-600 text-white px-6 py-3 rounded-full font-medium transition-all shadow-lg" data-filter="all">
+                    <i class="fas fa-th-large mr-2"></i>Wszystkie
+                </button>
+                <button class="filter-btn bg-white text-slate-600 px-6 py-3 rounded-full font-medium transition-all shadow-md hover:shadow-lg border border-slate-200" data-filter="bathroom">
+                    <i class="fas fa-bath mr-2"></i>Łazienki
+                </button>
+                <button class="filter-btn bg-white text-slate-600 px-6 py-3 rounded-full font-medium transition-all shadow-md hover:shadow-lg border border-slate-200" data-filter="heating">
+                    <i class="fas fa-temperature-high mr-2"></i>Ogrzewanie
+                </button>
+                <button class="filter-btn bg-white text-slate-600 px-6 py-3 rounded-full font-medium transition-all shadow-md hover:shadow-lg border border-slate-200" data-filter="installation">
+                    <i class="fas fa-wrench mr-2"></i>Instalacje
+                </button>
+                <button class="filter-btn bg-white text-slate-600 px-6 py-3 rounded-full font-medium transition-all shadow-md hover:shadow-lg border border-slate-200" data-filter="renovation">
+                    <i class="fas fa-hammer mr-2"></i>Remonty
+                </button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                <!-- Item 1 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="bathroom" data-title="Nowoczesna łazienka" data-desc="Kompleksowa realizacja łazienki w stylu minimalistycznym z prysznicem walk-in i podgrzewana podłogą.">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&h=400&fit=crop" alt="Nowoczesna łazienka" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-sky-300 text-sm font-medium mb-2 block"><i class="fas fa-bath mr-1"></i> Łazienka</span>
+                            <h4 class="font-bold text-xl mb-2">Nowoczesna łazienka</h4>
+                            <p class="text-white/70 text-sm">Kompleksowa realizacja w stylu minimalistycznym</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="heating" data-title="Ogrzewanie podłogowe" data-desc="Instalacja systemu ogrzewania podłogowego w domu jednorodzinnym o powierzchni 180m²." style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&h=400&fit=crop" alt="Ogrzewanie podłogowe" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-orange-300 text-sm font-medium mb-2 block"><i class="fas fa-fire mr-1"></i> Ogrzewanie</span>
+                            <h4 class="font-bold text-xl mb-2">Ogrzewanie podłogowe</h4>
+                            <p class="text-white/70 text-sm">Dom jednorodzinny 180m²</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="installation" data-title="Instalacja przemysłowa" data-desc="Kompleksowa instalacja wodno-kanalizacyjna w nowym budynku biurowym." style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=400&fit=crop" alt="Instalacja przemysłowa" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-emerald-300 text-sm font-medium mb-2 block"><i class="fas fa-wrench mr-1"></i> Instalacja</span>
+                            <h4 class="font-bold text-xl mb-2">Instalacja przemysłowa</h4>
+                            <p class="text-white/70 text-sm">Budynek biurowy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="bathroom" data-title="Łazienka SPA" data-desc="Ekskluzywna łazienka z wanną wolnostojącą i nowoczesnym oświetleniem LED." style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&h=400&fit=crop" alt="Łazienka SPA" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-sky-300 text-sm font-medium mb-2 block"><i class="fas fa-bath mr-1"></i> Łazienka</span>
+                            <h4 class="font-bold text-xl mb-2">Łazienka SPA</h4>
+                            <p class="text-white/70 text-sm">Apartament premium</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="heating" data-title="Kotłownia gazowa" data-desc="Modernizacja kotłowni z montażem nowoczesnego kotła kondensacyjnego." style="transition-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" alt="Kotłownia gazowa" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-orange-300 text-sm font-medium mb-2 block"><i class="fas fa-fire mr-1"></i> Ogrzewanie</span>
+                            <h4 class="font-bold text-xl mb-2">Kotłownia gazowa</h4>
+                            <p class="text-white/70 text-sm">Modernizacja systemu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="renovation" data-title="Remont łazienki" data-desc="Kompleksowy remont łazienki z wymianą wszystkich instalacji." style="transition-delay: 0.5s;">
+                    <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600&h=400&fit=crop" alt="Remont łazienki" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-purple-300 text-sm font-medium mb-2 block"><i class="fas fa-hammer mr-1"></i> Remont</span>
+                            <h4 class="font-bold text-xl mb-2">Remont łazienki</h4>
+                            <p class="text-white/70 text-sm">Kompleksowa renowacja</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="installation" data-title="System filtracji wody" data-desc="Instalacja zaawansowanego systemu filtracji i uzdatniania wody." style="transition-delay: 0.6s;">
+                    <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=600&h=400&fit=crop" alt="System filtracji" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-emerald-300 text-sm font-medium mb-2 block"><i class="fas fa-wrench mr-1"></i> Instalacja</span>
+                            <h4 class="font-bold text-xl mb-2">Filtracja wody</h4>
+                            <p class="text-white/70 text-sm">System uzdatniania</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="bathroom" data-title="Łazienka dla niepełnosprawnych" data-desc="Bezpieczna i funkcjonalna łazienka dostosowana do potrzeb osób z niepełnosprawnościami." style="transition-delay: 0.7s;">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop" alt="Łazienka dostępna" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-sky-300 text-sm font-medium mb-2 block"><i class="fas fa-bath mr-1"></i> Łazienka</span>
+                            <h4 class="font-bold text-xl mb-2">Łazienka dostępna</h4>
+                            <p class="text-white/70 text-sm">Projekt bez barier</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 9 -->
+                <div class="portfolio-item h-80 reveal scale-in" data-category="renovation" data-title="Modernizacja instalacji" data-desc="Pełna wymiana przestarzałych instalacji w kamienicy z zachowaniem charakteru budynku." style="transition-delay: 0.8s;">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Modernizacja" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-icon">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                                <i class="fas fa-expand text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="portfolio-content text-white">
+                            <span class="text-purple-300 text-sm font-medium mb-2 block"><i class="fas fa-hammer mr-1"></i> Remont</span>
+                            <h4 class="font-bold text-xl mb-2">Modernizacja kamienicy</h4>
+                            <p class="text-white/70 text-sm">Wymiana instalacji</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats under portfolio -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <div class="text-center p-6 bg-slate-50 rounded-2xl">
+                    <div class="text-3xl font-black text-sky-500 mb-2">350+</div>
+                    <p class="text-slate-600 text-sm">Łazienek</p>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-2xl">
+                    <div class="text-3xl font-black text-sky-500 mb-2">200+</div>
+                    <p class="text-slate-600 text-sm">Systemów grzewczych</p>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-2xl">
+                    <div class="text-3xl font-black text-sky-500 mb-2">500+</div>
+                    <p class="text-slate-600 text-sm">Instalacji</p>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-2xl">
+                    <div class="text-3xl font-black text-sky-500 mb-2">150+</div>
+                    <p class="text-slate-600 text-sm">Remontów</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="absolute top-6 right-6 text-white text-3xl hover:text-sky-400 transition z-10" id="lightbox-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="absolute left-6 top-1/2 -translate-y-1/2 text-white text-3xl hover:text-sky-400 transition" id="lightbox-prev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="absolute right-6 top-1/2 -translate-y-1/2 text-white text-3xl hover:text-sky-400 transition" id="lightbox-next">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightbox-image" class="lightbox-image" src="" alt="">
+            <div class="mt-6 text-center text-white">
+                <h3 class="text-2xl font-bold" id="lightbox-title"></h3>
+                <p class="text-white/70 mt-2" id="lightbox-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="slide-left">
+                    <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                        <i class="fas fa-route"></i> PROCES
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-6">Jak pracujemy?</h2>
+                    <p class="text-xl text-slate-600 mb-10">Przejrzysty proces współpracy gwarantuje najwyższą jakość usług i Twoje zadowolenie.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="timeline-item reveal">
+                            <div class="timeline-dot">1</div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">Kontakt i wycena</h4>
+                            <p class="text-slate-600">Zadzwoń lub napisz. Bezpłatnie wycenimy zakres prac i ustalimy termin.</p>
+                        </div>
+                        <div class="timeline-item reveal" style="transition-delay: 0.1s;">
+                            <div class="timeline-dot">2</div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">Wizja lokalna</h4>
+                            <p class="text-slate-600">Przyjeżdżamy na miejsce, oceniamy sytuację i przedstawiamy szczegółowy kosztorys.</p>
+                        </div>
+                        <div class="timeline-item reveal" style="transition-delay: 0.2s;">
+                            <div class="timeline-dot">3</div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">Realizacja prac</h4>
+                            <p class="text-slate-600">Wykonujemy zlecenie terminowo, z dbałością o każdy szczegół i czystość.</p>
+                        </div>
+                        <div class="timeline-item reveal" style="transition-delay: 0.3s;">
+                            <div class="timeline-dot"><i class="fas fa-check text-xs"></i></div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">Odbiór i gwarancja</h4>
+                            <p class="text-slate-600">Wspólny odbiór prac, wystawiamy fakturę i udzielamy gwarancji.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-right">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6">Szybka wycena</h3>
+                        <form id="quick-quote-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Rodzaj usługi</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none">
+                                    <option>Wybierz usługę</option>
+                                    <option>Naprawa instalacji</option>
+                                    <option>Montaż armatury</option>
+                                    <option>Ogrzewanie</option>
+                                    <option>Awaria</option>
+                                    <option>Inne</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Telefon kontaktowy</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none" placeholder="+48 123 456 789">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Opis problemu</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none resize-none" placeholder="Krótko opisz problem..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary text-white py-4 rounded-xl font-bold text-lg">
+                                <i class="fas fa-paper-plane mr-2"></i>Wyślij zapytanie
+                            </button>
+                        </form>
+                        <p class="text-center text-slate-500 text-sm mt-4">
+                            <i class="fas fa-clock mr-1"></i> Odpowiadamy w ciągu 30 minut
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="slide-left">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=700&fit=crop" alt="Zespół AquaFlow" class="rounded-3xl shadow-2xl w-full">
+                        <div class="absolute -bottom-8 -right-8 bg-white rounded-2xl p-6 shadow-2xl">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-sky-400 to-sky-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-award text-white text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-black text-slate-800">15+</p>
+                                    <p class="text-slate-600">Lat doświadczenia</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-8 -left-8 bg-gradient-to-br from-sky-500 to-sky-600 rounded-2xl p-6 text-white shadow-2xl">
+                            <i class="fas fa-users text-4xl mb-2"></i>
+                            <p class="font-bold">12 ekspertów</p>
+                            <p class="text-sm text-white/80">w zespole</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-right">
+                    <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                        <i class="fas fa-building"></i> O FIRMIE
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-6">Dlaczego AquaFlow?</h2>
+                    <p class="text-xl text-slate-600 mb-8">
+                        Jesteśmy zespołem certyfikowanych hydraulików z pasją do rozwiązywania problemów. Stawiamy na jakość, terminowość i uczciwość.
+                    </p>
+
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Błyskawiczna reakcja</h4>
+                                <p class="text-slate-600">Dojeżdżamy w ciągu 60 minut od zgłoszenia awarii.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-hand-holding-dollar text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Uczciwe ceny</h4>
+                                <p class="text-slate-600">Transparentna wycena przed rozpoczęciem pracy.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-certificate text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Gwarancja jakości</h4>
+                                <p class="text-slate-600">Do 5 lat gwarancji na wykonane prace.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-slate-700">Instalacje wodne</span>
+                                <span class="text-sm text-sky-600">98%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="98"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-slate-700">Ogrzewanie</span>
+                                <span class="text-sm text-sky-600">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-slate-700">Kanalizacja</span>
+                                <span class="text-sm text-sky-600">97%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="97"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-60 h-60 border-2 border-white rounded-full"></div>
+            <div class="absolute bottom-10 right-10 w-80 h-80 border-2 border-white rounded-full"></div>
+            <div class="absolute top-1/2 left-1/4 w-40 h-40 border-2 border-white rounded-full"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="text-4xl lg:text-6xl font-black text-white mb-6">Masz awarię?</h2>
+            <p class="text-xl text-white/80 mb-10">Zadzwoń teraz - jesteśmy dostępni 24/7!</p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="tel:+48123456789" class="bg-white text-sky-600 px-10 py-5 rounded-full font-bold text-xl hover:bg-sky-50 transition-all transform hover:scale-105 inline-flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-phone-volume mr-3 animate-pulse"></i>+48 123 456 789
+                </a>
+                <a href="#contact" class="border-2 border-white text-white px-10 py-5 rounded-full font-bold text-xl hover:bg-white hover:text-sky-600 transition-all inline-flex items-center justify-center">
+                    <i class="fas fa-envelope mr-3"></i>Napisz do nas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-tags"></i> CENNIK
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-4">Przejrzyste ceny</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">Bez ukrytych kosztów - wiesz ile zapłacisz przed rozpoczęciem prac</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                <!-- Basic -->
+                <div class="pricing-card bg-white rounded-3xl p-8 shadow-xl reveal">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Drobne naprawy</h3>
+                        <p class="text-slate-500">Szybkie interwencje</p>
+                    </div>
+                    <div class="text-center mb-8">
+                        <span class="text-slate-500">od</span>
+                        <span class="text-5xl font-black text-slate-800">150</span>
+                        <span class="text-slate-500">zł</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Naprawa cieknącego kranu</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Wymiana uszczelki</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Udrażnianie odpływu</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Regulacja spłuczki</li>
+                    </ul>
+                    <a href="#contact" class="block text-center bg-slate-100 text-slate-800 py-4 rounded-xl font-bold hover:bg-sky-500 hover:text-white transition">
+                        Zamów usługę
+                    </a>
+                </div>
+
+                <!-- Featured -->
+                <div class="pricing-card featured bg-gradient-to-br from-sky-500 to-sky-600 rounded-3xl p-8 shadow-2xl text-white reveal" style="transition-delay: 0.1s;">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-slate-900 px-4 py-1 rounded-full text-sm font-bold">
+                        NAJPOPULARNIEJSZE
+                    </div>
+                    <div class="text-center mb-8 pt-4">
+                        <h3 class="text-xl font-bold mb-2">Instalacje</h3>
+                        <p class="text-white/70">Kompleksowe usługi</p>
+                    </div>
+                    <div class="text-center mb-8">
+                        <span class="text-white/70">od</span>
+                        <span class="text-5xl font-black">400</span>
+                        <span class="text-white/70">zł</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check mr-3"></i>Montaż armatury</li>
+                        <li class="flex items-center"><i class="fas fa-check mr-3"></i>Wymiana instalacji</li>
+                        <li class="flex items-center"><i class="fas fa-check mr-3"></i>Podłączenie urządzeń</li>
+                        <li class="flex items-center"><i class="fas fa-check mr-3"></i>Gwarancja 24 mies.</li>
+                        <li class="flex items-center"><i class="fas fa-check mr-3"></i>Dojazd gratis</li>
+                    </ul>
+                    <a href="#contact" class="block text-center bg-white text-sky-600 py-4 rounded-xl font-bold hover:bg-sky-50 transition">
+                        Zamów usługę
+                    </a>
+                </div>
+
+                <!-- Premium -->
+                <div class="pricing-card bg-white rounded-3xl p-8 shadow-xl reveal" style="transition-delay: 0.2s;">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Projekty</h3>
+                        <p class="text-slate-500">Kompleksowe realizacje</p>
+                    </div>
+                    <div class="text-center mb-8">
+                        <span class="text-slate-500">od</span>
+                        <span class="text-5xl font-black text-slate-800">2000</span>
+                        <span class="text-slate-500">zł</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Projekt instalacji</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Kompleksowa realizacja</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Materiały w cenie</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Gwarancja 5 lat</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-3"></i>Serwis pogwarancyjny</li>
+                    </ul>
+                    <a href="#contact" class="block text-center bg-slate-100 text-slate-800 py-4 rounded-xl font-bold hover:bg-sky-500 hover:text-white transition">
+                        Zamów wycenę
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-center text-slate-500 mt-10 reveal">
+                <i class="fas fa-info-circle mr-2"></i>Ostateczna cena zależy od zakresu prac. Bezpłatna wycena przed rozpoczęciem.
+            </p>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-comments"></i> OPINIE
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-4">Co mówią klienci</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">Zaufało nam ponad 5000 zadowolonych klientów</p>
+            </div>
+
+            <div class="relative overflow-hidden">
+                <div class="testimonial-slider flex" id="testimonial-slider">
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="bg-slate-50 rounded-3xl p-8 h-full relative">
+                            <div class="absolute -top-4 left-8 text-6xl text-sky-200">"</div>
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 mb-6 relative z-10">"Szybka reakcja na awarię, profesjonalne podejście i uczciwa cena. Polecam każdemu!"</p>
+                            <div class="flex items-center">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Anna K." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <p class="font-bold text-slate-800">Anna Kowalska</p>
+                                    <p class="text-sm text-slate-500">Warszawa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="bg-slate-50 rounded-3xl p-8 h-full relative">
+                            <div class="absolute -top-4 left-8 text-6xl text-sky-200">"</div>
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 mb-6 relative z-10">"Wykonali kompletną instalację w nowym domu. Wszystko działa perfekcyjnie!"</p>
+                            <div class="flex items-center">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Marek N." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <p class="font-bold text-slate-800">Marek Nowak</p>
+                                    <p class="text-sm text-slate-500">Kraków</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="bg-slate-50 rounded-3xl p-8 h-full relative">
+                            <div class="absolute -top-4 left-8 text-6xl text-sky-200">"</div>
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 mb-6 relative z-10">"Ekipa AquaFlow to prawdziwi profesjonaliści. Doradztwo na najwyższym poziomie."</p>
+                            <div class="flex items-center">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Katarzyna W." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <p class="font-bold text-slate-800">Katarzyna Wiśniewska</p>
+                                    <p class="text-sm text-slate-500">Poznań</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="bg-slate-50 rounded-3xl p-8 h-full relative">
+                            <div class="absolute -top-4 left-8 text-6xl text-sky-200">"</div>
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 mb-6 relative z-10">"Zadzwoniłem w sobotę wieczorem - przyjechali w 40 minut! Rewelacja!"</p>
+                            <div class="flex items-center">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Piotr Z." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <p class="font-bold text-slate-800">Piotr Zieliński</p>
+                                    <p class="text-sm text-slate-500">Wrocław</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mt-8 space-x-4">
+                    <button id="prev-btn" class="w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center hover:bg-sky-500 hover:text-white transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-btn" class="w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center hover:bg-sky-500 hover:text-white transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-circle-question"></i> FAQ
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-4">Często zadawane pytania</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-2xl shadow-lg overflow-hidden reveal">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold text-slate-800 hover:bg-slate-50 transition">
+                        <span>Jak szybko możecie przyjechać do awarii?</span>
+                        <i class="fas fa-plus text-sky-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600">
+                        <p class="pb-6">W przypadku awarii dojeżdżamy na miejsce w ciągu 60 minut na terenie miasta. Nasi hydraulicy są dostępni 24/7, również w weekendy i święta.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl shadow-lg overflow-hidden reveal" style="transition-delay: 0.1s;">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold text-slate-800 hover:bg-slate-50 transition">
+                        <span>Czy udzielacie gwarancji na wykonane prace?</span>
+                        <i class="fas fa-plus text-sky-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600">
+                        <p class="pb-6">Tak, udzielamy gwarancji na wszystkie wykonane prace. Standardowa gwarancja wynosi 24 miesiące, a na wybrane usługi oferujemy przedłużoną gwarancję do 5 lat.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl shadow-lg overflow-hidden reveal" style="transition-delay: 0.2s;">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold text-slate-800 hover:bg-slate-50 transition">
+                        <span>Czy wycena jest bezpłatna?</span>
+                        <i class="fas fa-plus text-sky-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600">
+                        <p class="pb-6">Wstępna wycena telefoniczna jest zawsze bezpłatna. W przypadku większych projektów oferujemy bezpłatną wizję lokalną i szczegółowy kosztorys.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl shadow-lg overflow-hidden reveal" style="transition-delay: 0.3s;">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold text-slate-800 hover:bg-slate-50 transition">
+                        <span>Jakie formy płatności akceptujecie?</span>
+                        <i class="fas fa-plus text-sky-500 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-slate-600">
+                        <p class="pb-6">Akceptujemy płatności gotówką, kartą płatniczą, przelewem bankowym oraz BLIK. Dla firm oferujemy faktury VAT z odroczonym terminem płatności.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="slide-left">
+                    <span class="inline-flex items-center gap-2 bg-sky-100 text-sky-600 px-5 py-2 rounded-full text-sm font-semibold mb-4">
+                        <i class="fas fa-envelope"></i> KONTAKT
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-black text-slate-800 mb-6">Skontaktuj się z nami</h2>
+                    <p class="text-xl text-slate-600 mb-10">Masz pytania? Potrzebujesz wyceny? Jesteśmy do Twojej dyspozycji!</p>
+
+                    <div class="space-y-6">
+                        <a href="tel:+48123456789" class="flex items-center space-x-4 p-4 bg-slate-50 rounded-2xl hover:bg-sky-50 transition group">
+                            <div class="w-14 h-14 bg-sky-100 group-hover:bg-sky-500 rounded-2xl flex items-center justify-center transition">
+                                <i class="fas fa-phone text-sky-600 group-hover:text-white text-xl transition"></i>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-sm">Telefon 24/7</p>
+                                <p class="text-xl font-bold text-slate-800">+48 123 456 789</p>
+                            </div>
+                        </a>
+                        <a href="mailto:kontakt@aquaflow.pl" class="flex items-center space-x-4 p-4 bg-slate-50 rounded-2xl hover:bg-sky-50 transition group">
+                            <div class="w-14 h-14 bg-sky-100 group-hover:bg-sky-500 rounded-2xl flex items-center justify-center transition">
+                                <i class="fas fa-envelope text-sky-600 group-hover:text-white text-xl transition"></i>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-sm">Email</p>
+                                <p class="text-xl font-bold text-slate-800">kontakt@aquaflow.pl</p>
+                            </div>
+                        </a>
+                        <div class="flex items-center space-x-4 p-4 bg-slate-50 rounded-2xl">
+                            <div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-location-dot text-sky-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-sm">Adres</p>
+                                <p class="text-xl font-bold text-slate-800">ul. Wodna 15, Warszawa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <p class="text-slate-500 mb-4">Śledź nas:</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-sky-500 hover:text-white transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-sky-600 hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-red-600 hover:text-white transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-right">
+                    <form id="contact-form" class="bg-slate-50 rounded-3xl p-8 lg:p-10 shadow-xl">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6">Wyślij wiadomość</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Imię i nazwisko *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none" placeholder="Jan Kowalski">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Telefon *</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none" placeholder="+48 123 456 789">
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Email *</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none" placeholder="jan@example.com">
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Rodzaj usługi</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none">
+                                <option>Wybierz usługę</option>
+                                <option>Naprawa instalacji</option>
+                                <option>Montaż armatury</option>
+                                <option>Ogrzewanie</option>
+                                <option>Awaria 24/7</option>
+                                <option>Inne</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Wiadomość *</label>
+                            <textarea required rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition outline-none resize-none" placeholder="Opisz swój problem..."></textarea>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="flex items-start cursor-pointer">
+                                <input type="checkbox" required class="w-5 h-5 rounded border-slate-300 text-sky-500 focus:ring-sky-200 mr-3 mt-0.5">
+                                <span class="text-sm text-slate-600">Akceptuję politykę prywatności i wyrażam zgodę na przetwarzanie danych *</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full btn-primary text-white py-4 rounded-xl font-bold text-lg flex items-center justify-center">
+                            <span>Wyślij wiadomość</span>
+                            <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+
+                        <div id="form-message" class="mt-4 text-center hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-sky-400 to-sky-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-droplet text-white text-2xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">AquaFlow</span>
+                    </div>
+                    <p class="text-slate-400 mb-6">Profesjonalne usługi hydrauliczne. Działamy na terenie całej Warszawy i okolic.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-sky-500 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-sky-500 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-sky-500 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Usługi</h4>
+                    <ul class="space-y-3 text-slate-400">
+                        <li><a href="#services" class="hover:text-sky-400 transition">Naprawa instalacji</a></li>
+                        <li><a href="#services" class="hover:text-sky-400 transition">Montaż armatury</a></li>
+                        <li><a href="#services" class="hover:text-sky-400 transition">Ogrzewanie</a></li>
+                        <li><a href="#services" class="hover:text-sky-400 transition">Awarie 24/7</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Firma</h4>
+                    <ul class="space-y-3 text-slate-400">
+                        <li><a href="#about" class="hover:text-sky-400 transition">O nas</a></li>
+                        <li><a href="#portfolio" class="hover:text-sky-400 transition">Realizacje</a></li>
+                        <li><a href="#testimonials" class="hover:text-sky-400 transition">Opinie</a></li>
+                        <li><a href="#faq" class="hover:text-sky-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Kontakt</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-sky-400 mr-3"></i>
+                            <a href="tel:+48123456789" class="hover:text-sky-400 transition">+48 123 456 789</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-sky-400 mr-3"></i>
+                            <a href="mailto:kontakt@aquaflow.pl" class="hover:text-sky-400 transition">kontakt@aquaflow.pl</a>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-location-dot text-sky-400 mr-3 mt-1"></i>
+                            <span>ul. Wodna 15<br>00-001 Warszawa</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-500 text-sm mb-4 md:mb-0">© 2024 AquaFlow. Wszystkie prawa zastrzeżone.</p>
+                <div class="flex items-center space-x-6 text-sm text-slate-500">
+                    <a href="#" class="hover:text-sky-400 transition">Polityka prywatności</a>
+                    <a href="#" class="hover:text-sky-400 transition">Regulamin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Contact -->
+    <div class="contact-float">
+        <div class="contact-options space-y-3">
+            <a href="tel:+48123456789" class="contact-float-btn bg-green-500"><i class="fas fa-phone"></i></a>
+            <a href="https://wa.me/48123456789" class="contact-float-btn bg-green-600"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:kontakt@aquaflow.pl" class="contact-float-btn bg-sky-500"><i class="fas fa-envelope"></i></a>
+        </div>
+        <button class="contact-float-btn bg-gradient-to-br from-sky-500 to-sky-600 glow">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="back-to-top fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-sky-500 to-sky-600 text-white rounded-full shadow-xl flex items-center justify-center opacity-0 invisible z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 800);
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const closeMenu = () => {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        };
+
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+        // Navbar Scroll
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+                navbar.style.top = '0';
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-slate-800');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white/90', 'hover:text-white');
+                    link.classList.add('text-slate-700', 'hover:text-sky-500');
+                    link.querySelector('span').classList.remove('bg-white');
+                    link.querySelector('span').classList.add('bg-sky-500');
+                });
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.style.top = '32px';
+                logoText.classList.add('text-white');
+                logoText.classList.remove('text-slate-800');
+                navLinks.forEach(link => {
+                    link.classList.add('text-white/90', 'hover:text-white');
+                    link.classList.remove('text-slate-700', 'hover:text-sky-500');
+                    link.querySelector('span').classList.add('bg-white');
+                    link.querySelector('span').classList.remove('bg-sky-500');
+                });
+            }
+        });
+
+        // Reveal Animations
+        const revealElements = document.querySelectorAll('.reveal, .slide-left, .slide-right, .scale-in');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        let animated = false;
+        const animateCounters = () => {
+            if (animated) return;
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const update = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                    }
+                };
+                update();
+            });
+            animated = true;
+        };
+
+        const counterObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => { if (entry.isIntersecting) animateCounters(); });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // Skill Bars
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const skillObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.dataset.width + '%';
+                }
+            });
+        }, { threshold: 0.5 });
+        skillBars.forEach(bar => skillObserver.observe(bar));
+
+        // FAQ
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const answer = q.nextElementSibling;
+                const icon = q.querySelector('i');
+                const isOpen = answer.classList.contains('open');
+
+                document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+                document.querySelectorAll('.faq-question i').forEach(i => {
+                    i.classList.remove('fa-minus', 'rotate-180');
+                    i.classList.add('fa-plus');
+                });
+
+                if (!isOpen) {
+                    answer.classList.add('open');
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus', 'rotate-180');
+                }
+            });
+        });
+
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gradient-to-r', 'from-sky-500', 'to-sky-600', 'text-white', 'shadow-lg');
+                    b.classList.add('bg-white', 'text-slate-600');
+                });
+                btn.classList.add('bg-gradient-to-r', 'from-sky-500', 'to-sky-600', 'text-white', 'shadow-lg');
+                btn.classList.remove('bg-white', 'text-slate-600');
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 10);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 400);
+                    }
+                });
+            });
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-image');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        let currentIndex = 0;
+        const visibleItems = () => [...document.querySelectorAll('.portfolio-item')].filter(i => i.style.display !== 'none');
+
+        portfolioItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentIndex = visibleItems().indexOf(item);
+                openLightbox(item);
+            });
+        });
+
+        const openLightbox = (item) => {
+            lightboxImg.src = item.querySelector('img').src;
+            lightboxTitle.textContent = item.dataset.title;
+            lightboxDesc.textContent = item.dataset.desc;
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        };
+
+        document.getElementById('lightbox-close').addEventListener('click', () => {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        document.getElementById('lightbox-prev').addEventListener('click', () => {
+            const items = visibleItems();
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            openLightbox(items[currentIndex]);
+        });
+
+        document.getElementById('lightbox-next').addEventListener('click', () => {
+            const items = visibleItems();
+            currentIndex = (currentIndex + 1) % items.length;
+            openLightbox(items[currentIndex]);
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Testimonial Slider
+        const slider = document.getElementById('testimonial-slider');
+        let currentSlide = 0;
+        const getSlideWidth = () => window.innerWidth >= 1024 ? 33.333 : window.innerWidth >= 768 ? 50 : 100;
+
+        const updateSlider = () => {
+            slider.style.transform = `translateX(-${currentSlide * getSlideWidth()}%)`;
+        };
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            const max = Math.ceil(100 / getSlideWidth());
+            currentSlide = (currentSlide + 1) % max;
+            updateSlider();
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            const max = Math.ceil(100 / getSlideWidth());
+            currentSlide = (currentSlide - 1 + max) % max;
+            updateSlider();
+        });
+
+        // Contact Form
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const msg = document.getElementById('form-message');
+
+            btn.innerHTML = '<span class="inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></span>Wysyłanie...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check mr-2"></i>Wysłano!';
+                btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                msg.classList.remove('hidden');
+                msg.innerHTML = '<p class="text-green-600 font-medium"><i class="fas fa-check-circle mr-2"></i>Dziękujemy! Odezwiemy się wkrótce.</p>';
+
+                setTimeout(() => {
+                    e.target.reset();
+                    btn.innerHTML = '<span>Wyślij wiadomość</span><i class="fas fa-paper-plane ml-2"></i>';
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    msg.classList.add('hidden');
+                }, 3000);
+            }, 1500);
+        });
+
+        // Back to Top
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Typing Effect
+        const typedText = document.getElementById('typed-text');
+        const words = ['hydrauliczne', 'instalacyjne', 'grzewcze', 'serwisowe', 'awaryjne'];
+        let wordIdx = 0, charIdx = 0, deleting = false;
+
+        const type = () => {
+            const word = words[wordIdx];
+            typedText.textContent = deleting ? word.substring(0, charIdx - 1) : word.substring(0, charIdx + 1);
+            charIdx = deleting ? charIdx - 1 : charIdx + 1;
+
+            let speed = deleting ? 50 : 100;
+            if (!deleting && charIdx === word.length) { speed = 2000; deleting = true; }
+            else if (deleting && charIdx === 0) { deleting = false; wordIdx = (wordIdx + 1) % words.length; speed = 500; }
+
+            setTimeout(type, speed);
+        };
+        setTimeout(type, 1000);
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Quick Quote Form
+        document.getElementById('quick-quote-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Dziękujemy! Skontaktujemy się wkrótce z wyceną.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
